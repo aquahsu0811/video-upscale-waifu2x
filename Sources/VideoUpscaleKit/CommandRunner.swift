@@ -47,7 +47,7 @@ private final class StderrReader: @unchecked Sendable {
         let completedLines = lock.withLock {
             full += chunk
             pending += chunk
-            var parts = pending.components(separatedBy: "\n")
+            var parts = pending.components(separatedBy: CharacterSet(charactersIn: "\r\n"))
             pending = parts.removeLast()
             return parts
         }
