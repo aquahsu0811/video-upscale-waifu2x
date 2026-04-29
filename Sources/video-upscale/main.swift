@@ -28,9 +28,9 @@ struct ProgressRenderer {
         let bar: String
         if let done = p.framesCompleted, let total = p.framesTotal, total > 0 {
             let pct = Double(done) / Double(total)
-            let filled = Int(pct * 20)
+            let filled = min(Int(pct * 20), 20)
             let b = String(repeating: "█", count: filled) + String(repeating: "░", count: 20 - filled)
-            bar = " [\(b)] \(Int(pct * 100))%  (\(done)/\(total))"
+            bar = " [\(b)] \(min(Int(pct * 100), 100))%  (\(done)/\(total))"
         } else {
             bar = ""
         }
@@ -40,5 +40,6 @@ struct ProgressRenderer {
 
     func finish() {
         print("")
+        fflush(stdout)
     }
 }
