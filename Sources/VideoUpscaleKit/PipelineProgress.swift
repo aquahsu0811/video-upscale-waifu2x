@@ -1,7 +1,7 @@
 // Sources/VideoUpscaleKit/PipelineProgress.swift
 import Foundation
 
-public struct PipelineProgress {
+public struct PipelineProgress: Equatable, Sendable {
     public let stepIndex: Int
     public let stepTotal: Int
     public let stepName: String
