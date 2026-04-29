@@ -89,7 +89,7 @@ struct VideoUpscaleSelfTest {
 
         let plan = try pipeline.makePlan(
             options: options,
-            probe: .init(width: 1920, height: 1080, fps: 24, hasAudio: true),
+            probe: .init(width: 1920, height: 1080, fps: 24, hasAudio: true, totalFrames: 240),
             workingDirectory: workDir
         )
 
