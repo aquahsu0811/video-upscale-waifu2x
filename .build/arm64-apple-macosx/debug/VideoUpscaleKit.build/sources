@@ -1,5 +1,6 @@
 /Users/aqua/Documents/video/Sources/VideoUpscaleKit/CLIOptions.swift
 /Users/aqua/Documents/video/Sources/VideoUpscaleKit/CommandRunner.swift
+/Users/aqua/Documents/video/Sources/VideoUpscaleKit/PipelineProgress.swift
 /Users/aqua/Documents/video/Sources/VideoUpscaleKit/Toolchain.swift
 /Users/aqua/Documents/video/Sources/VideoUpscaleKit/UpscalePipeline.swift
 /Users/aqua/Documents/video/Sources/VideoUpscaleKit/VideoProbe.swift

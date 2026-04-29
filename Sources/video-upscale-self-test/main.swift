@@ -11,6 +11,7 @@ struct VideoUpscaleSelfTest {
         try testBuildsDecodeUpscaleEncodeSteps()
         try testExecutableCreatesOutputVideoThroughStubToolchain()
         try testProgressCallbacksFire()
+        try testCommandRunnerDrainsBothOutputPipes()
         FileHandle.standardOutput.write(Data("All self-tests passed.\n".utf8))
     }
 
@@ -286,6 +287,33 @@ struct VideoUpscaleSelfTest {
         let engineFrameEvents = collector.events.filter { $0.stepIndex == 3 && ($0.framesCompleted ?? 0) > 0 }
         guard !engineFrameEvents.isEmpty else {
             throw TestFailure("Expected engine frame-count events for step 3")
+        }
+    }
+
+    private static func testCommandRunnerDrainsBothOutputPipes() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let scriptURL = root.appendingPathComponent("flood-output.zsh")
+        try makeExecutable(at: scriptURL, contents: """
+        #!/bin/zsh
+        dd if=/dev/zero bs=131072 count=1 status=none | tr '\\0' 'O'
+        dd if=/dev/zero bs=131072 count=1 status=none | tr '\\0' 'E' >&2
+        """)
+
+        let result = try SystemCommandRunner().run(
+            .init(tool: scriptURL.path, arguments: []),
+            currentDirectory: root,
+            stderrHandler: nil
+        )
+
+        guard result.exitCode == 0,
+              result.stdout.count == 131072,
+              result.stderr.count == 131072 else {
+            throw TestFailure(
+                "Expected drained stdout/stderr payloads, got stdout=\(result.stdout.count) stderr=\(result.stderr.count) exit=\(result.exitCode)"
+            )
         }
     }
 }

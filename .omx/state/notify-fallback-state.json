@@ -1,12 +1,12 @@
 {
-  "pid": 7291,
+  "pid": 70735,
   "parent_pid": 60093,
-  "started_at": "2026-04-29T01:23:12.109Z",
+  "started_at": "2026-04-29T04:28:31.219Z",
   "cwd": "/Users/aqua/Documents/video",
   "notify_script": "/Users/aqua/.nvm/versions/node/v22.22.2/lib/node_modules/oh-my-codex/dist/scripts/notify-hook.js",
   "authority_only": true,
   "poll_ms": 75,
-  "effective_poll_ms": 1000,
+  "effective_poll_ms": 75,
   "idle_max_poll_ms": 1000,
   "pid_file": null,
   "max_lifetime_ms": 0,
@@ -17,7 +17,7 @@
     "max_per_tick": 5,
     "run_count": 1,
     "leader_only": true,
-    "last_tick_at": "2026-04-29T01:23:12.111Z",
+    "last_tick_at": "2026-04-29T04:28:31.221Z",
     "last_result": {
       "processed": 0,
       "skipped": 0,
@@ -29,8 +29,8 @@
     "enabled": true,
     "leader_only": true,
     "stale_threshold_ms": 180000,
-    "precomputed_leader_stale": false,
-    "last_tick_at": "2026-04-29T01:23:12.111Z",
+    "precomputed_leader_stale": true,
+    "last_tick_at": "2026-04-29T04:28:31.221Z",
     "last_error": null,
     "run_count": 1
   },
@@ -57,7 +57,7 @@
   "fallback_auto_nudge": {
     "enabled": true,
     "stall_ms": 5000,
-    "last_tick_at": "2026-04-29T01:23:12.192Z",
+    "last_tick_at": "2026-04-29T04:28:31.274Z",
     "last_turn_at": "2026-04-28T09:33:10.405Z",
     "last_turn_count": 11,
     "last_message": "",
@@ -78,11 +78,11 @@
     "enabled": true,
     "base_ms": 75,
     "max_ms": 1000,
-    "current_ms": 1000,
-    "idle_streak": 56819,
-    "last_tick_at": "2026-04-29T01:23:12.193Z",
-    "last_activity_at": "2026-04-28T09:33:10.494Z",
-    "last_activity_reason": "no_last_message"
+    "current_ms": 75,
+    "idle_streak": 0,
+    "last_tick_at": "2026-04-29T04:28:31.275Z",
+    "last_activity_at": "2026-04-29T04:28:31.275Z",
+    "last_activity_reason": "leader_nudge"
   },
-  "last_cycle_activity": "no_last_message"
+  "last_cycle_activity": "leader_nudge"
 }

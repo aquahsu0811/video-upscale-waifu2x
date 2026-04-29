@@ -32,6 +32,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/PipelineProgress.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/Toolchain.swift"
         },
         {
@@ -57,6 +61,7 @@
       "objects" : [
         "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CLIOptions.swift.o",
         "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.swift.o",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/PipelineProgress.swift.o",
         "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.swift.o",
         "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/UpscalePipeline.swift.o",
         "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/VideoProbe.swift.o"
@@ -117,6 +122,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/PipelineProgress.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.swift.o"
         },
         {
@@ -136,6 +145,7 @@
       "sources" : [
         "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CLIOptions.swift",
         "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CommandRunner.swift",
+        "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/PipelineProgress.swift",
         "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/Toolchain.swift",
         "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/UpscalePipeline.swift",
         "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/VideoProbe.swift"
@@ -339,6 +349,7 @@
       "-c",
       "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CLIOptions.swift",
       "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CommandRunner.swift",
+      "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/PipelineProgress.swift",
       "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/Toolchain.swift",
       "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/UpscalePipeline.swift",
       "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/VideoProbe.swift",
@@ -542,6 +553,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/PipelineProgress.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/Toolchain.swift"
         },
         {
@@ -614,6 +629,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/PipelineProgress.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.swift.o"
         },
         {
@@ -645,6 +664,10 @@
         {
           "kind" : "file",
           "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/PipelineProgress.swift.o"
         },
         {
           "kind" : "file",

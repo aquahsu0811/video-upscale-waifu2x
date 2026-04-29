@@ -16,6 +16,13 @@
     "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.swiftdeps",
     "diagnostics": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.dia"
   },
+  "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/PipelineProgress.swift": {
+    "dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/PipelineProgress.d",
+    "object": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/PipelineProgress.swift.o",
+    "swiftmodule": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/PipelineProgress~partial.swiftmodule",
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/PipelineProgress.swiftdeps",
+    "diagnostics": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/PipelineProgress.dia"
+  },
   "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/Toolchain.swift": {
     "dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.d",
     "object": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.swift.o",

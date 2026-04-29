@@ -32,14 +32,14 @@ extension CommandRunning {
     }
 }
 
-// Thread-safe stderr accumulator and line dispatcher
-private final class StderrReader: @unchecked Sendable {
+// Thread-safe stream accumulator with optional line dispatch.
+private final class StreamAccumulator: @unchecked Sendable {
     private let lock = NSLock()
     private var pending = ""
     private var full = ""
     private let onLine: (@Sendable (String) -> Void)?
 
-    init(onLine: (@Sendable (String) -> Void)?) {
+    init(onLine: (@Sendable (String) -> Void)? = nil) {
         self.onLine = onLine
     }
 
@@ -76,39 +76,44 @@ public final class SystemCommandRunner: CommandRunning {
         process.executableURL = URL(fileURLWithPath: step.tool)
         process.arguments = step.arguments
         process.currentDirectoryURL = currentDirectory
+        process.standardInput = FileHandle.nullDevice
 
         let stdoutPipe = Pipe()
         let stderrPipe = Pipe()
         process.standardOutput = stdoutPipe
         process.standardError = stderrPipe
 
-        let stderrReader = StderrReader(onLine: stderrHandler)
-
-        stderrPipe.fileHandleForReading.readabilityHandler = { [stderrReader] handle in
-            let data = handle.availableData
-            guard !data.isEmpty else { return }
-            if let chunk = String(data: data, encoding: .utf8) {
-                stderrReader.feed(chunk)
-            }
-        }
+        let stderrReader = StreamAccumulator(onLine: stderrHandler)
 
         do {
             try process.run()
         } catch {
-            stderrPipe.fileHandleForReading.readabilityHandler = nil
             throw CommandRunnerError.failedToLaunch(step: step, underlyingMessage: error.localizedDescription)
         }
 
+        let stdoutSemaphore = DispatchSemaphore(value: 0)
+        let stderrSemaphore = DispatchSemaphore(value: 0)
+        let stdoutReader = StreamAccumulator()
+
+        let stdoutDrainThread = makeDrainThread(
+            fileHandle: stdoutPipe.fileHandleForReading,
+            accumulator: stdoutReader,
+            onComplete: { stdoutSemaphore.signal() }
+        )
+        let stderrDrainThread = makeDrainThread(
+            fileHandle: stderrPipe.fileHandleForReading,
+            accumulator: stderrReader,
+            onComplete: { stderrSemaphore.signal() }
+        )
+
+        stdoutDrainThread.start()
+        stderrDrainThread.start()
+
         process.waitUntilExit()
-        stderrPipe.fileHandleForReading.readabilityHandler = nil
+        stdoutSemaphore.wait()
+        stderrSemaphore.wait()
 
-        let remainingData = stderrPipe.fileHandleForReading.readDataToEndOfFile()
-        if let chunk = String(data: remainingData, encoding: .utf8), !chunk.isEmpty {
-            stderrReader.feed(chunk)
-        }
-        stderrReader.finalize()
-
-        let stdout = String(data: stdoutPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+        let stdout = stdoutReader.text
 
         guard process.terminationStatus == 0 else {
             throw CommandRunnerError.nonZeroExit(
@@ -118,6 +123,26 @@ public final class SystemCommandRunner: CommandRunning {
         }
 
         return .init(stdout: stdout, stderr: stderrReader.text, exitCode: process.terminationStatus)
+    }
+}
+
+private func makeDrainThread(
+    fileHandle: FileHandle,
+    accumulator: StreamAccumulator,
+    onComplete: @escaping @Sendable () -> Void
+) -> Thread {
+    let fd = fileHandle.fileDescriptor
+    return Thread {
+        var buf = [UInt8](repeating: 0, count: 65536)
+        while true {
+            let n = Darwin.read(fd, &buf, buf.count)
+            if n <= 0 { break }
+            if let chunk = String(bytes: buf[0..<n], encoding: .utf8) {
+                accumulator.feed(chunk)
+            }
+        }
+        accumulator.finalize()
+        onComplete()
     }
 }
 
