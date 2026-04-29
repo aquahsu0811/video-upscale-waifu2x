@@ -226,8 +226,21 @@ struct VideoUpscaleSelfTest {
                 if step.tool.hasSuffix("ffprobe") || step.arguments.first == "ffprobe" {
                     return .init(stdout: ffprobeJSON, stderr: "", exitCode: 0)
                 }
+                if step.arguments.contains("-vsync") {
+                    if let patternArg = step.arguments.last, patternArg.contains("frame_%08d.png") {
+                        let framesDir = URL(fileURLWithPath: patternArg).deletingLastPathComponent()
+                        try? FileManager.default.createDirectory(at: framesDir, withIntermediateDirectories: true)
+                        try? Data().write(to: framesDir.appendingPathComponent("frame_00000001.png"))
+                    }
+                    stderrHandler?("frame=  12")
+                    return .init(stdout: "", stderr: "", exitCode: 0)
+                }
+                if step.tool.hasSuffix("realesrgan-ncnn-vulkan") || step.tool.hasSuffix("waifu2x-ncnn-vulkan") {
+                    stderrHandler?("50.00%")
+                    stderrHandler?("100.00%")
+                    return .init(stdout: "", stderr: "", exitCode: 0)
+                }
                 stderrHandler?("frame=  12")
-                stderrHandler?("frame=  24")
                 return .init(stdout: "", stderr: "", exitCode: 0)
             }
         }
@@ -265,9 +278,14 @@ struct VideoUpscaleSelfTest {
             throw TestFailure("Expected progress events for steps 1-4, got \(indices.sorted())")
         }
 
-        let frameEvents = collector.events.filter { ($0.framesCompleted ?? 0) > 0 }
-        guard !frameEvents.isEmpty else {
-            throw TestFailure("Expected at least one frame-count progress event, got none")
+        let ffmpegFrameEvents = collector.events.filter { ($0.stepIndex == 2 || $0.stepIndex == 4) && ($0.framesCompleted ?? 0) > 0 }
+        guard !ffmpegFrameEvents.isEmpty else {
+            throw TestFailure("Expected ffmpeg frame-count events for steps 2/4")
+        }
+
+        let engineFrameEvents = collector.events.filter { $0.stepIndex == 3 && ($0.framesCompleted ?? 0) > 0 }
+        guard !engineFrameEvents.isEmpty else {
+            throw TestFailure("Expected engine frame-count events for step 3")
         }
     }
 }

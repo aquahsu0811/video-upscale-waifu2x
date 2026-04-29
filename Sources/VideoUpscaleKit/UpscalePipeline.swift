@@ -81,6 +81,9 @@ public final class UpscalePipeline {
         )
     }
 
+    /// Runs the upscale pipeline, optionally reporting per-step progress.
+    /// - Parameter onProgress: Called at each pipeline milestone. May be invoked from a
+    ///   background thread during stderr streaming; implementations must be thread-safe.
     public func run(
         options: CLIOptions,
         workingDirectory: URL,
@@ -240,5 +243,5 @@ private func parseEngineFrame(from line: String, total: Int?) -> Int? {
           let range = line.range(of: #"\d+\.?\d*%"#, options: .regularExpression) else { return nil }
     let pctStr = String(line[range].dropLast())
     guard let pct = Double(pctStr) else { return nil }
-    return Int(pct / 100.0 * Double(total))
+    return Int((pct / 100.0 * Double(total)).rounded())
 }
