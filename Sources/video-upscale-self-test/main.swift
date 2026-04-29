@@ -10,6 +10,7 @@ struct VideoUpscaleSelfTest {
         try testParsesScaleInvocation()
         try testBuildsDecodeUpscaleEncodeSteps()
         try testExecutableCreatesOutputVideoThroughStubToolchain()
+        try testProgressCallbacksFire()
         FileHandle.standardOutput.write(Data("All self-tests passed.\n".utf8))
     }
 
@@ -215,6 +216,59 @@ struct VideoUpscaleSelfTest {
     private static func makeExecutable(at url: URL, contents: String) throws {
         try contents.write(to: url, atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: url.path)
+    }
+
+    private static func testProgressCallbacksFire() throws {
+        final class MockRunner: CommandRunning, @unchecked Sendable {
+            private let ffprobeJSON = #"{"streams":[{"codec_type":"video","width":1280,"height":720,"avg_frame_rate":"24/1","duration":"5.0"},{"codec_type":"audio"}]}"#
+
+            func run(_ step: CommandStep, currentDirectory: URL?, stderrHandler: (@Sendable (String) -> Void)?) throws -> CommandResult {
+                if step.tool.hasSuffix("ffprobe") || step.arguments.first == "ffprobe" {
+                    return .init(stdout: ffprobeJSON, stderr: "", exitCode: 0)
+                }
+                stderrHandler?("frame=  12")
+                stderrHandler?("frame=  24")
+                return .init(stdout: "", stderr: "", exitCode: 0)
+            }
+        }
+
+        let workDir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: workDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: workDir) }
+
+        let options = try CLIOptions.parse([
+            workDir.appendingPathComponent("input.mp4").path,
+            "--output", workDir.appendingPathComponent("output.mp4").path,
+            "--scale", "2"
+        ])
+
+        let pipeline = UpscalePipeline(
+            toolchain: .init(
+                ffprobe: "/usr/bin/ffprobe",
+                ffmpeg: "/usr/bin/ffmpeg",
+                realesrgan: "/usr/bin/realesrgan-ncnn-vulkan",
+                waifu2x: "/usr/bin/waifu2x-ncnn-vulkan"
+            ),
+            runner: MockRunner()
+        )
+
+        final class EventCollector: @unchecked Sendable {
+            var events: [PipelineProgress] = []
+        }
+        let collector = EventCollector()
+        _ = try pipeline.run(options: options, workingDirectory: workDir) { progress in
+            collector.events.append(progress)
+        }
+
+        let indices = Set(collector.events.map(\.stepIndex))
+        guard indices == [1, 2, 3, 4] else {
+            throw TestFailure("Expected progress events for steps 1-4, got \(indices.sorted())")
+        }
+
+        let frameEvents = collector.events.filter { ($0.framesCompleted ?? 0) > 0 }
+        guard !frameEvents.isEmpty else {
+            throw TestFailure("Expected at least one frame-count progress event, got none")
+        }
     }
 }
 

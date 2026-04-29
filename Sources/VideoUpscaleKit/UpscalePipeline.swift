@@ -81,7 +81,12 @@ public final class UpscalePipeline {
         )
     }
 
-    public func run(options: CLIOptions, workingDirectory: URL) throws -> PipelineRunResult {
+    public func run(
+        options: CLIOptions,
+        workingDirectory: URL,
+        onProgress: (@Sendable (PipelineProgress) -> Void)? = nil
+    ) throws -> PipelineRunResult {
+        onProgress?(.init(stepIndex: 1, stepTotal: 4, stepName: "Probing video"))
         let probe = try probeVideo(inputPath: options.inputPath, currentDirectory: workingDirectory)
         let plan = try makePlan(options: options, probe: probe, workingDirectory: workingDirectory)
 
@@ -89,8 +94,43 @@ public final class UpscalePipeline {
         try fileManager.createDirectory(at: plan.upscaledFramesURL, withIntermediateDirectories: true)
         try fileManager.createDirectory(at: plan.outputURL.deletingLastPathComponent(), withIntermediateDirectories: true)
 
-        for step in plan.steps.dropFirst() {
-            _ = try runner.run(step, currentDirectory: workingDirectory)
+        let engineName = options.engine.rawValue
+        let decodeTotal: Int? = probe.totalFrames > 0 ? probe.totalFrames : nil
+
+        // Step 2: Decode frames
+        onProgress?(.init(stepIndex: 2, stepTotal: 4, stepName: "Decoding frames", framesCompleted: 0, framesTotal: decodeTotal))
+        _ = try runner.run(plan.steps[1], currentDirectory: workingDirectory) { line in
+            if let n = parseFFmpegFrame(from: line) {
+                onProgress?(.init(stepIndex: 2, stepTotal: 4, stepName: "Decoding frames", framesCompleted: n, framesTotal: decodeTotal))
+            }
+        }
+        if let t = decodeTotal {
+            onProgress?(.init(stepIndex: 2, stepTotal: 4, stepName: "Decoding frames", framesCompleted: t, framesTotal: t))
+        }
+
+        let decodedCount = (try? fileManager.contentsOfDirectory(atPath: plan.decodedFramesURL.path))?.count ?? 0
+        let upscaleTotal: Int? = decodedCount > 0 ? decodedCount : nil
+
+        // Step 3: Upscale frames
+        onProgress?(.init(stepIndex: 3, stepTotal: 4, stepName: "Upscaling (\(engineName))", framesCompleted: 0, framesTotal: upscaleTotal))
+        _ = try runner.run(plan.steps[2], currentDirectory: workingDirectory) { line in
+            if let n = parseEngineFrame(from: line, total: upscaleTotal) {
+                onProgress?(.init(stepIndex: 3, stepTotal: 4, stepName: "Upscaling (\(engineName))", framesCompleted: n, framesTotal: upscaleTotal))
+            }
+        }
+        if let t = upscaleTotal {
+            onProgress?(.init(stepIndex: 3, stepTotal: 4, stepName: "Upscaling (\(engineName))", framesCompleted: t, framesTotal: t))
+        }
+
+        // Step 4: Encode output
+        onProgress?(.init(stepIndex: 4, stepTotal: 4, stepName: "Encoding output", framesCompleted: 0, framesTotal: upscaleTotal))
+        _ = try runner.run(plan.steps[3], currentDirectory: workingDirectory) { line in
+            if let n = parseFFmpegFrame(from: line) {
+                onProgress?(.init(stepIndex: 4, stepTotal: 4, stepName: "Encoding output", framesCompleted: n, framesTotal: upscaleTotal))
+            }
+        }
+        if let t = upscaleTotal {
+            onProgress?(.init(stepIndex: 4, stepTotal: 4, stepName: "Encoding output", framesCompleted: t, framesTotal: t))
         }
 
         if !options.keepFrames {
@@ -188,4 +228,17 @@ public final class UpscalePipeline {
             }
         }
     }
+}
+
+private func parseFFmpegFrame(from line: String) -> Int? {
+    guard let range = line.range(of: #"frame= *\d+"#, options: .regularExpression) else { return nil }
+    return Int(String(line[range]).filter(\.isNumber))
+}
+
+private func parseEngineFrame(from line: String, total: Int?) -> Int? {
+    guard let total, total > 0,
+          let range = line.range(of: #"\d+\.?\d*%"#, options: .regularExpression) else { return nil }
+    let pctStr = String(line[range].dropLast())
+    guard let pct = Double(pctStr) else { return nil }
+    return Int(pct / 100.0 * Double(total))
 }
