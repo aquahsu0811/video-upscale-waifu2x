@@ -23,13 +23,52 @@ public struct CommandResult: Equatable, Sendable {
 }
 
 public protocol CommandRunning {
-    func run(_ step: CommandStep, currentDirectory: URL?) throws -> CommandResult
+    func run(_ step: CommandStep, currentDirectory: URL?, stderrHandler: (@Sendable (String) -> Void)?) throws -> CommandResult
+}
+
+extension CommandRunning {
+    public func run(_ step: CommandStep, currentDirectory: URL?) throws -> CommandResult {
+        try run(step, currentDirectory: currentDirectory, stderrHandler: nil)
+    }
+}
+
+// Thread-safe stderr accumulator and line dispatcher
+private final class StderrReader: @unchecked Sendable {
+    private let lock = NSLock()
+    private var pending = ""
+    private var full = ""
+    var onLine: (@Sendable (String) -> Void)?
+
+    func feed(_ chunk: String) {
+        var completedLines: [String]
+        lock.lock()
+        full += chunk
+        pending += chunk
+        var parts = pending.components(separatedBy: "\n")
+        pending = parts.removeLast()
+        completedLines = parts.filter { !$0.isEmpty }
+        lock.unlock()
+        completedLines.forEach { onLine?($0) }
+    }
+
+    func finalize() {
+        lock.lock()
+        let last = pending
+        pending = ""
+        lock.unlock()
+        if !last.isEmpty { onLine?(last) }
+    }
+
+    var text: String {
+        lock.lock(); defer { lock.unlock() }
+        return full
+    }
 }
 
 public final class SystemCommandRunner: CommandRunning {
     public init() {}
 
-    public func run(_ step: CommandStep, currentDirectory: URL?) throws -> CommandResult {
+    public func run(_ step: CommandStep, currentDirectory: URL?, stderrHandler: (@Sendable (String) -> Void)?) throws -> CommandResult {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: step.tool)
         process.arguments = step.arguments
@@ -40,21 +79,43 @@ public final class SystemCommandRunner: CommandRunning {
         process.standardOutput = stdoutPipe
         process.standardError = stderrPipe
 
+        let stderrReader = StderrReader()
+        stderrReader.onLine = stderrHandler
+
+        stderrPipe.fileHandleForReading.readabilityHandler = { [stderrReader] handle in
+            let data = handle.availableData
+            guard !data.isEmpty else { return }
+            if let chunk = String(data: data, encoding: .utf8) {
+                stderrReader.feed(chunk)
+            }
+        }
+
         do {
             try process.run()
         } catch {
+            stderrPipe.fileHandleForReading.readabilityHandler = nil
             throw CommandRunnerError.failedToLaunch(step: step, underlyingMessage: error.localizedDescription)
         }
+
         process.waitUntilExit()
+        stderrPipe.fileHandleForReading.readabilityHandler = nil
+
+        let remainingData = stderrPipe.fileHandleForReading.readDataToEndOfFile()
+        if let chunk = String(data: remainingData, encoding: .utf8), !chunk.isEmpty {
+            stderrReader.feed(chunk)
+        }
+        stderrReader.finalize()
 
         let stdout = String(data: stdoutPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-        let stderr = String(data: stderrPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
 
         guard process.terminationStatus == 0 else {
-            throw CommandRunnerError.nonZeroExit(step: step, result: .init(stdout: stdout, stderr: stderr, exitCode: process.terminationStatus))
+            throw CommandRunnerError.nonZeroExit(
+                step: step,
+                result: .init(stdout: stdout, stderr: stderrReader.text, exitCode: process.terminationStatus)
+            )
         }
 
-        return .init(stdout: stdout, stderr: stderr, exitCode: process.terminationStatus)
+        return .init(stdout: stdout, stderr: stderrReader.text, exitCode: process.terminationStatus)
     }
 }
 
