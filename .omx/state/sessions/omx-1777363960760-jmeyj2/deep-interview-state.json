@@ -1,0 +1,40 @@
+{
+  "tmux_pane_id": "%0",
+  "tmux_pane_set_at": "2026-04-28T08:17:16.714Z",
+  "active": false,
+  "mode": "deep-interview",
+  "current_phase": "execution-bridge",
+  "started_at": "2026-04-28T08:17:16.714Z",
+  "updated_at": "2026-04-28T08:31:34.469Z",
+  "session_id": "omx-1777363960760-jmeyj2",
+  "thread_id": "019dd326-2419-7b63-8198-95d8eb62a44a",
+  "turn_id": "019dd336-0548-7651-bfdb-5abfa76ecf9c",
+  "input_lock": {
+    "active": true,
+    "scope": "deep-interview-auto-approval",
+    "acquired_at": "2026-04-28T08:17:16.714Z",
+    "released_at": "",
+    "blocked_inputs": [
+      "yes",
+      "y",
+      "proceed",
+      "continue",
+      "ok",
+      "sure",
+      "go ahead",
+      "next i should"
+    ],
+    "message": "Deep interview is active; auto-approval shortcuts are blocked until the interview finishes.",
+    "exit_reason": ""
+  },
+  "run_outcome": "finish",
+  "lifecycle_outcome": "finished",
+  "completed_at": "2026-04-28T08:27:30Z",
+  "selected_handoff": "autopilot",
+  "artifacts": {
+    "transcript_path": ".omx/interviews/macos-video-upscale-cli-20260428T082655Z.md",
+    "spec_path": ".omx/specs/deep-interview-macos-video-upscale-cli.md"
+  },
+  "residual_risk": "low",
+  "final_ambiguity": 0.07
+}

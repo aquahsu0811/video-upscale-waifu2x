@@ -1,0 +1,697 @@
+{
+  "builtTestProducts" : [
+
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.VideoUpscaleKit-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/sources",
+      "importPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CLIOptions.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CommandRunner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/Toolchain.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/UpscalePipeline.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/VideoProbe.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "VideoUpscaleKit",
+      "moduleOutputPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules/VideoUpscaleKit.swiftmodule",
+      "objects" : [
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CLIOptions.swift.o",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.swift.o",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.swift.o",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/UpscalePipeline.swift.o",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/VideoProbe.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/include/VideoUpscaleKit-Swift.h",
+        "-color-diagnostics",
+        "-swift-version",
+        "6",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "video"
+      ],
+      "outputFileMapPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CLIOptions.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/UpscalePipeline.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/VideoProbe.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules/VideoUpscaleKit.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CLIOptions.swift",
+        "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CommandRunner.swift",
+        "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/Toolchain.swift",
+        "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/UpscalePipeline.swift",
+        "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/VideoProbe.swift"
+      ],
+      "tempsPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.video-upscale-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale.build/sources",
+      "importPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/video-upscale/main.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules/VideoUpscaleKit.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "video_upscale",
+      "moduleOutputPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules/video_upscale.swiftmodule",
+      "objects" : [
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale.build/main.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "video_upscale_main",
+        "-parse-as-library",
+        "-color-diagnostics",
+        "-swift-version",
+        "6",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "video"
+      ],
+      "outputFileMapPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules/video_upscale.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/aqua/Documents/video/Sources/video-upscale/main.swift"
+      ],
+      "tempsPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.video-upscale-self-test-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/sources",
+      "importPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/video-upscale-self-test/main.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules/VideoUpscaleKit.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "video_upscale_self_test",
+      "moduleOutputPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules/video_upscale_self_test.swiftmodule",
+      "objects" : [
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/main.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "video_upscale_self_test_main",
+        "-parse-as-library",
+        "-color-diagnostics",
+        "-swift-version",
+        "6",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "video"
+      ],
+      "outputFileMapPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules/video_upscale_self_test.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/aqua/Documents/video/Sources/video-upscale-self-test/main.swift"
+      ],
+      "tempsPath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "VideoUpscaleKit" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "VideoUpscaleKit",
+      "-package-name",
+      "video",
+      "-c",
+      "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CLIOptions.swift",
+      "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CommandRunner.swift",
+      "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/Toolchain.swift",
+      "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/UpscalePipeline.swift",
+      "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/VideoProbe.swift",
+      "-I",
+      "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/include/VideoUpscaleKit-Swift.h",
+      "-color-diagnostics",
+      "-swift-version",
+      "6",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "video",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "video_upscale" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "video_upscale",
+      "-package-name",
+      "video",
+      "-c",
+      "/Users/aqua/Documents/video/Sources/video-upscale/main.swift",
+      "-I",
+      "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "video_upscale_main",
+      "-parse-as-library",
+      "-color-diagnostics",
+      "-swift-version",
+      "6",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "video",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "video_upscale_self_test" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "video_upscale_self_test",
+      "-package-name",
+      "video",
+      "-c",
+      "/Users/aqua/Documents/video/Sources/video-upscale-self-test/main.swift",
+      "-I",
+      "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "video_upscale_self_test_main",
+      "-parse-as-library",
+      "-color-diagnostics",
+      "-swift-version",
+      "6",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "video",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "VideoUpscaleKit" : [
+
+    ],
+    "video_upscale" : [
+      "VideoUpscaleKit"
+    ],
+    "video_upscale_self_test" : [
+      "VideoUpscaleKit"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CLIOptions.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CommandRunner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/Toolchain.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/UpscalePipeline.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/VideoProbe.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/sources"
+    },
+    "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+    },
+    "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video-upscale-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video-upscale-entitlement.plist"
+    },
+    "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video-upscale-self-test-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video-upscale-self-test-entitlement.plist"
+    },
+    "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video-upscale-self-test.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CLIOptions.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/UpscalePipeline.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/VideoProbe.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/main.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video-upscale-self-test.product/Objects.LinkFileList"
+    },
+    "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video-upscale.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CLIOptions.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/UpscalePipeline.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/VideoProbe.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale.build/main.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video-upscale.product/Objects.LinkFileList"
+    },
+    "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/video-upscale/main.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale.build/sources"
+    },
+    "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aqua/Documents/video/Sources/video-upscale-self-test/main.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/sources"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "active": false,
+  "skill": "ultraqa",
+  "keyword": "$deep-interview",
+  "phase": "qa",
+  "activated_at": "2026-04-28T08:45:24.649Z",
+  "updated_at": "2026-04-28T08:45:44.099Z",
+  "source": "keyword-detector",
+  "input_lock": {
+    "active": true,
+    "scope": "deep-interview-auto-approval",
+    "acquired_at": "2026-04-28T08:17:16.714Z",
+    "released_at": "",
+    "blocked_inputs": [
+      "yes",
+      "y",
+      "proceed",
+      "continue",
+      "ok",
+      "sure",
+      "go ahead",
+      "next i should"
+    ],
+    "message": "Deep interview is active; auto-approval shortcuts are blocked until the interview finishes.",
+    "exit_reason": ""
+  },
+  "session_id": "omx-1777363960760-jmeyj2",
+  "active_skills": []
+}

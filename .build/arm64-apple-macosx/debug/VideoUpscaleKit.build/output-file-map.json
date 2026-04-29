@@ -1,0 +1,40 @@
+{
+  "": {
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/primary.swiftdeps"
+  },
+  "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CLIOptions.swift": {
+    "dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CLIOptions.d",
+    "object": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CLIOptions.swift.o",
+    "swiftmodule": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CLIOptions~partial.swiftmodule",
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CLIOptions.swiftdeps",
+    "diagnostics": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CLIOptions.dia"
+  },
+  "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/CommandRunner.swift": {
+    "dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.d",
+    "object": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.swift.o",
+    "swiftmodule": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner~partial.swiftmodule",
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.swiftdeps",
+    "diagnostics": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/CommandRunner.dia"
+  },
+  "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/Toolchain.swift": {
+    "dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.d",
+    "object": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.swift.o",
+    "swiftmodule": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain~partial.swiftmodule",
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.swiftdeps",
+    "diagnostics": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/Toolchain.dia"
+  },
+  "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/UpscalePipeline.swift": {
+    "dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/UpscalePipeline.d",
+    "object": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/UpscalePipeline.swift.o",
+    "swiftmodule": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/UpscalePipeline~partial.swiftmodule",
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/UpscalePipeline.swiftdeps",
+    "diagnostics": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/UpscalePipeline.dia"
+  },
+  "/Users/aqua/Documents/video/Sources/VideoUpscaleKit/VideoProbe.swift": {
+    "dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/VideoProbe.d",
+    "object": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/VideoProbe.swift.o",
+    "swiftmodule": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/VideoProbe~partial.swiftmodule",
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/VideoProbe.swiftdeps",
+    "diagnostics": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/VideoProbe.dia"
+  }
+}

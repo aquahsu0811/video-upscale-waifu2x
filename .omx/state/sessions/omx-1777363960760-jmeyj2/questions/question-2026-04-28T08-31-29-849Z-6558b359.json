@@ -1,0 +1,59 @@
+{
+  "kind": "omx.question/v1",
+  "question_id": "question-2026-04-28T08-31-29-849Z-6558b359",
+  "session_id": "omx-1777363960760-jmeyj2",
+  "created_at": "2026-04-28T08:31:29.849Z",
+  "updated_at": "2026-04-28T08:35:47.316Z",
+  "status": "answered",
+  "header": "Execution Bridge",
+  "question": "The deep-interview spec is ready at .omx/specs/deep-interview-macos-video-upscale-cli.md. Which lane should own the next step?",
+  "options": [
+    {
+      "label": "Plan first",
+      "value": "ralplan",
+      "description": "Recommended: turn the spec into PRD + test-spec planning artifacts"
+    },
+    {
+      "label": "Refine further",
+      "value": "refine",
+      "description": "Ask another clarification round before handoff"
+    },
+    {
+      "label": "Execute directly",
+      "value": "autopilot",
+      "description": "Use the clarified spec as the execution brief"
+    },
+    {
+      "label": "Persistent executor",
+      "value": "ralph",
+      "description": "Run a sequential completion/verification loop against the spec"
+    },
+    {
+      "label": "Parallel team",
+      "value": "team",
+      "description": "Use coordinated parallel execution against the spec"
+    }
+  ],
+  "allow_other": false,
+  "other_label": "Other",
+  "multi_select": false,
+  "type": "single-answerable",
+  "source": "deep-interview",
+  "renderer": {
+    "renderer": "tmux-pane",
+    "target": "%6",
+    "launched_at": "2026-04-28T08:31:29.853Z",
+    "return_target": "%0",
+    "return_transport": "tmux-send-keys"
+  },
+  "answer": {
+    "kind": "option",
+    "value": "autopilot",
+    "selected_labels": [
+      "Execute directly"
+    ],
+    "selected_values": [
+      "autopilot"
+    ]
+  }
+}

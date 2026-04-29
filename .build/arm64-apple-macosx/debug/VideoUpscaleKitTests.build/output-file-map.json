@@ -1,0 +1,26 @@
+{
+  "": {
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/primary.swiftdeps"
+  },
+  "/Users/aqua/Documents/video/Tests/VideoUpscaleKitTests/CLIOptionsTests.swift": {
+    "dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/CLIOptionsTests.d",
+    "object": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/CLIOptionsTests.swift.o",
+    "swiftmodule": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/CLIOptionsTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/CLIOptionsTests.swiftdeps",
+    "diagnostics": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/CLIOptionsTests.dia"
+  },
+  "/Users/aqua/Documents/video/Tests/VideoUpscaleKitTests/EndToEndSmokeTests.swift": {
+    "dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/EndToEndSmokeTests.d",
+    "object": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/EndToEndSmokeTests.swift.o",
+    "swiftmodule": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/EndToEndSmokeTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/EndToEndSmokeTests.swiftdeps",
+    "diagnostics": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/EndToEndSmokeTests.dia"
+  },
+  "/Users/aqua/Documents/video/Tests/VideoUpscaleKitTests/UpscalePipelineTests.swift": {
+    "dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/UpscalePipelineTests.d",
+    "object": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/UpscalePipelineTests.swift.o",
+    "swiftmodule": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/UpscalePipelineTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/UpscalePipelineTests.swiftdeps",
+    "diagnostics": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKitTests.build/UpscalePipelineTests.dia"
+  }
+}

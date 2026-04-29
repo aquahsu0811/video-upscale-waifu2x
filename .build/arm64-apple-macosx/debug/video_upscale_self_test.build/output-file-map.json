@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/primary.swiftdeps"
+  },
+  "/Users/aqua/Documents/video/Sources/video-upscale-self-test/main.swift": {
+    "dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/main.d",
+    "object": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/main.swift.o",
+    "swiftmodule": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/main.swiftdeps",
+    "diagnostics": "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/video_upscale_self_test.build/main.dia"
+  }
+}

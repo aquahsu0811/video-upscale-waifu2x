@@ -1,0 +1,64 @@
+{
+  "kind": "omx.question/v1",
+  "question_id": "question-2026-04-28T08-21-46-044Z-f0e4a51b",
+  "session_id": "omx-1777363960760-jmeyj2",
+  "created_at": "2026-04-28T08:21:46.044Z",
+  "updated_at": "2026-04-28T08:23:58.827Z",
+  "status": "answered",
+  "header": "Deep Interview",
+  "question": "Round 2 | Target: non-goals | Ambiguity: 20.5%\n\nWhich items must stay out of scope for the first pass of this project?",
+  "options": [
+    {
+      "label": "No GUI app",
+      "value": "no-gui",
+      "description": "CLI only for v1"
+    },
+    {
+      "label": "No native Core ML/Metal inference rewrite",
+      "value": "no-native-inference",
+      "description": "Use external engine binaries instead of custom native inference"
+    },
+    {
+      "label": "No cross-platform support yet",
+      "value": "no-cross-platform",
+      "description": "macOS-first only for the first pass"
+    },
+    {
+      "label": "No installer/packaged app experience yet",
+      "value": "no-packaging",
+      "description": "Do not optimize the first pass around polished installation/distribution"
+    },
+    {
+      "label": "No frame interpolation or extra enhancement features",
+      "value": "no-extra-video-features",
+      "description": "Focus on upscaling, not motion interpolation, denoise suites, or editor-like extras"
+    }
+  ],
+  "allow_other": true,
+  "other_label": "Other non-goal",
+  "multi_select": true,
+  "type": "multi-answerable",
+  "source": "deep-interview",
+  "renderer": {
+    "renderer": "tmux-pane",
+    "target": "%3",
+    "launched_at": "2026-04-28T08:21:46.046Z",
+    "return_target": "%0",
+    "return_transport": "tmux-send-keys"
+  },
+  "answer": {
+    "kind": "multi",
+    "value": [
+      "no-gui",
+      "no-cross-platform"
+    ],
+    "selected_labels": [
+      "No GUI app",
+      "No cross-platform support yet"
+    ],
+    "selected_values": [
+      "no-gui",
+      "no-cross-platform"
+    ]
+  }
+}

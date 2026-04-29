@@ -1,0 +1,49 @@
+{
+  "kind": "omx.question/v1",
+  "question_id": "question-2026-04-28T08-18-43-505Z-8415aae9",
+  "session_id": "omx-1777363960760-jmeyj2",
+  "created_at": "2026-04-28T08:18:43.505Z",
+  "updated_at": "2026-04-28T08:21:12.591Z",
+  "status": "answered",
+  "header": "Deep Interview",
+  "question": "Round 1 | Target: outcome | Ambiguity: 42%\n\nWhat concrete first-pass outcome do you want from this session for this macOS video-upscale project?",
+  "options": [
+    {
+      "label": "Execution-ready spec + plan",
+      "value": "spec-plan",
+      "description": "Clarify requirements now, then hand off to planning/execution later"
+    },
+    {
+      "label": "Scaffold a working CLI project",
+      "value": "scaffold-cli",
+      "description": "Create the project structure and core command surface in this session"
+    },
+    {
+      "label": "Build the first working end-to-end CLI",
+      "value": "build-v1-cli",
+      "description": "Implement a usable v1 pipeline now, even if packaging is minimal"
+    }
+  ],
+  "allow_other": true,
+  "other_label": "Different outcome",
+  "multi_select": false,
+  "type": "single-answerable",
+  "source": "deep-interview",
+  "renderer": {
+    "renderer": "tmux-pane",
+    "target": "%2",
+    "launched_at": "2026-04-28T08:18:43.507Z",
+    "return_target": "%0",
+    "return_transport": "tmux-send-keys"
+  },
+  "answer": {
+    "kind": "option",
+    "value": "spec-plan",
+    "selected_labels": [
+      "Execution-ready spec + plan"
+    ],
+    "selected_values": [
+      "spec-plan"
+    ]
+  }
+}

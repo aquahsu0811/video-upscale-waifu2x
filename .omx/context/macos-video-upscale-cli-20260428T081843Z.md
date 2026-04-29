@@ -1,0 +1,28 @@
+# Context Snapshot
+
+- Task statement: Build a macOS-first video upscaling CLI.
+- Desired outcome: A first-pass execution-ready spec for a self-contained CLI that upscales video using ffmpeg plus external AI engine binaries.
+- Stated solution: Prefer approach 1 — ffmpeg + bundled/managed external AI engine binaries, starting with realesrgan-ncnn-vulkan and optionally waifu2x-ncnn-vulkan.
+- Probable intent hypothesis: Deliver a scriptable macOS equivalent to a Windows video upscaling tool, with reasonable installability and lower implementation cost than native inference.
+- Known facts/evidence:
+  - Three approaches were considered; approach 1 was recommended.
+  - Proposed CLI includes engine/model/scale/target/fit/fps/codec/audio/jobs/temp-dir/keep-frames flags.
+  - Pipeline: ffprobe -> ffmpeg decode -> engine upscale -> optional fps adjust -> encode -> audio restore/copy -> cleanup.
+  - macOS recommendation: Swift or Rust CLI, external inference binaries for v1.
+- Constraints:
+  - Target platform is macOS.
+  - v1 should use external binaries for inference.
+  - Scale and target modes are mutually exclusive.
+- Unknowns/open questions:
+  - What concrete v1 deliverable is expected in this session.
+  - Which language is preferred for implementation (Swift vs Rust).
+  - Which engine/model matrix is required in v1.
+  - Packaging/install expectations (bundled binaries vs managed downloads vs Homebrew wrapper).
+  - Non-goals and decision boundaries.
+- Decision-boundary unknowns:
+  - What OMX may choose without further confirmation.
+  - Whether cross-platform support is out of scope.
+  - Whether GUI/native app work is out of scope for v1.
+- Likely codebase touchpoints:
+  - Greenfield project; no existing source files detected yet.
+- Prompt-safe initial-context summary status: not_needed

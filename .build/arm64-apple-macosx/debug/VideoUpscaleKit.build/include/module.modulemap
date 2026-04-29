@@ -1,0 +1,3 @@
+module VideoUpscaleKit {
+    header "/Users/aqua/Documents/video/.build/arm64-apple-macosx/debug/VideoUpscaleKit.build/include/VideoUpscaleKit-Swift.h"
+}

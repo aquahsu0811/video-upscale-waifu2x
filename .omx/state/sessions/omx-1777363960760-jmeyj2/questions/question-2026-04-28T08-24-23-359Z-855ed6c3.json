@@ -1,0 +1,70 @@
+{
+  "kind": "omx.question/v1",
+  "question_id": "question-2026-04-28T08-24-23-359Z-855ed6c3",
+  "session_id": "omx-1777363960760-jmeyj2",
+  "created_at": "2026-04-28T08:24:23.359Z",
+  "updated_at": "2026-04-28T08:27:11.878Z",
+  "status": "answered",
+  "header": "Deep Interview",
+  "question": "Round 3 | Target: decision boundaries | Ambiguity: 15.5%\n\nWhich decisions may OMX make without asking you again while turning this into an execution-ready spec and plan?",
+  "options": [
+    {
+      "label": "Choose the implementation language",
+      "value": "decide-language",
+      "description": "Pick Swift or Rust for the recommended plan"
+    },
+    {
+      "label": "Choose the default v1 engine",
+      "value": "decide-engine",
+      "description": "Recommend which engine to lead with in v1"
+    },
+    {
+      "label": "Define packaging/install strategy for v1",
+      "value": "decide-packaging",
+      "description": "Choose bundled binaries vs managed downloads vs Homebrew-oriented setup in the plan"
+    },
+    {
+      "label": "Trim CLI flags for v1",
+      "value": "decide-flag-scope",
+      "description": "Reduce the proposed command surface to a smaller first-pass set if needed"
+    },
+    {
+      "label": "Set validation/test approach",
+      "value": "decide-validation",
+      "description": "Choose how the plan should prove the CLI works"
+    }
+  ],
+  "allow_other": true,
+  "other_label": "Other decision OMX may own",
+  "multi_select": true,
+  "type": "multi-answerable",
+  "source": "deep-interview",
+  "renderer": {
+    "renderer": "tmux-pane",
+    "target": "%4",
+    "launched_at": "2026-04-28T08:24:23.364Z",
+    "return_target": "%0",
+    "return_transport": "tmux-send-keys"
+  },
+  "answer": {
+    "kind": "multi",
+    "value": [
+      "decide-language",
+      "decide-engine",
+      "decide-flag-scope",
+      "decide-validation"
+    ],
+    "selected_labels": [
+      "Choose the implementation language",
+      "Choose the default v1 engine",
+      "Trim CLI flags for v1",
+      "Set validation/test approach"
+    ],
+    "selected_values": [
+      "decide-language",
+      "decide-engine",
+      "decide-flag-scope",
+      "decide-validation"
+    ]
+  }
+}
