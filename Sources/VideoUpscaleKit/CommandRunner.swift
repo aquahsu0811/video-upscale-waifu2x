@@ -37,31 +37,34 @@ private final class StderrReader: @unchecked Sendable {
     private let lock = NSLock()
     private var pending = ""
     private var full = ""
-    var onLine: (@Sendable (String) -> Void)?
+    private let onLine: (@Sendable (String) -> Void)?
+
+    init(onLine: (@Sendable (String) -> Void)?) {
+        self.onLine = onLine
+    }
 
     func feed(_ chunk: String) {
-        var completedLines: [String]
-        lock.lock()
-        full += chunk
-        pending += chunk
-        var parts = pending.components(separatedBy: "\n")
-        pending = parts.removeLast()
-        completedLines = parts.filter { !$0.isEmpty }
-        lock.unlock()
+        let completedLines = lock.withLock {
+            full += chunk
+            pending += chunk
+            var parts = pending.components(separatedBy: "\n")
+            pending = parts.removeLast()
+            return parts
+        }
         completedLines.forEach { onLine?($0) }
     }
 
     func finalize() {
-        lock.lock()
-        let last = pending
-        pending = ""
-        lock.unlock()
+        let last = lock.withLock {
+            let l = pending
+            pending = ""
+            return l
+        }
         if !last.isEmpty { onLine?(last) }
     }
 
     var text: String {
-        lock.lock(); defer { lock.unlock() }
-        return full
+        lock.withLock { full }
     }
 }
 
@@ -79,8 +82,7 @@ public final class SystemCommandRunner: CommandRunning {
         process.standardOutput = stdoutPipe
         process.standardError = stderrPipe
 
-        let stderrReader = StderrReader()
-        stderrReader.onLine = stderrHandler
+        let stderrReader = StderrReader(onLine: stderrHandler)
 
         stderrPipe.fileHandleForReading.readabilityHandler = { [stderrReader] handle in
             let data = handle.availableData
