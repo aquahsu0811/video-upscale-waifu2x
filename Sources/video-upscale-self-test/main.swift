@@ -5,6 +5,7 @@ import VideoUpscaleKit
 struct VideoUpscaleSelfTest {
     static func main() throws {
         try testRejectsScaleAndTargetTogether()
+        try testVideoProbeParsesTotalFrames()
         try testParsesDefaultEngineInvocation()
         try testParsesScaleInvocation()
         try testBuildsDecodeUpscaleEncodeSteps()
@@ -22,6 +23,14 @@ struct VideoUpscaleSelfTest {
             return
         } catch {
             throw TestFailure("Unexpected error for mutual exclusion: \(error)")
+        }
+    }
+
+    private static func testVideoProbeParsesTotalFrames() throws {
+        let json = #"{"streams":[{"codec_type":"video","width":1280,"height":720,"avg_frame_rate":"24/1","duration":"10.0"},{"codec_type":"audio"}]}"#
+        let probe = try VideoProbe.parse(from: json)
+        guard probe.totalFrames == 240 else {
+            throw TestFailure("Expected totalFrames 240, got \(probe.totalFrames)")
         }
     }
 
@@ -163,7 +172,7 @@ struct VideoUpscaleSelfTest {
         try makeExecutable(at: url, contents: """
         #!/bin/zsh
         echo ffprobe >> \"\(logURL.path)\"
-        echo '{"streams":[{"codec_type":"video","width":1280,"height":720,"avg_frame_rate":"24/1"},{"codec_type":"audio"}]}'
+        echo '{"streams":[{"codec_type":"video","width":1280,"height":720,"avg_frame_rate":"24/1","duration":"10.0"},{"codec_type":"audio"}]}'
         """)
     }
 

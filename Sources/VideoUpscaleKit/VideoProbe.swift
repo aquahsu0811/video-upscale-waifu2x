@@ -5,15 +5,17 @@ public struct VideoProbe: Equatable {
     public let height: Int
     public let fps: Double
     public let hasAudio: Bool
+    public let totalFrames: Int
 
-    public init(width: Int, height: Int, fps: Double, hasAudio: Bool) {
+    public init(width: Int, height: Int, fps: Double, hasAudio: Bool, totalFrames: Int = 0) {
         self.width = width
         self.height = height
         self.fps = fps
         self.hasAudio = hasAudio
+        self.totalFrames = totalFrames
     }
 
-    static func parse(from json: String) throws -> VideoProbe {
+    public static func parse(from json: String) throws -> VideoProbe {
         let data = Data(json.utf8)
         let decoded = try JSONDecoder().decode(FFprobePayload.self, from: data)
         guard let video = decoded.streams.first(where: { $0.codecType == "video" }),
@@ -23,7 +25,9 @@ public struct VideoProbe: Equatable {
         }
         let fps = parseFPS(video.avgFrameRate) ?? 24
         let hasAudio = decoded.streams.contains(where: { $0.codecType == "audio" })
-        return .init(width: width, height: height, fps: fps, hasAudio: hasAudio)
+        let duration = Double(video.duration ?? "0") ?? 0
+        let totalFrames = Int(duration * fps)
+        return .init(width: width, height: height, fps: fps, hasAudio: hasAudio, totalFrames: totalFrames)
     }
 
     private static func parseFPS(_ raw: String?) -> Double? {
@@ -48,12 +52,14 @@ private struct FFprobeStream: Decodable {
     let width: Int?
     let height: Int?
     let avgFrameRate: String?
+    let duration: String?
 
     enum CodingKeys: String, CodingKey {
         case codecType = "codec_type"
         case width
         case height
         case avgFrameRate = "avg_frame_rate"
+        case duration
     }
 }
 
